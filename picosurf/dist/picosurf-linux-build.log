@@ -1,0 +1,342 @@
+
+> picosurf@0.1.0 tauri
+> tauri build --bundles deb
+
+        Info Looking up installed tauri packages to check mismatched versions...
+        Warn The bundle identifier "com.picosurf.app" set in `"tauri.conf.json" identifier` ends with `.app`. This is not recommended because it conflicts with the application bundle extension on macOS.
+     Running beforeBuildCommand `npm run build`
+
+> picosurf@0.1.0 build
+> tsc -b && vite build
+
+vite v6.4.3 building for production...
+transforming...
+✓ 47 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:  0.27 kB
+dist/assets/index-DcMiRx36.css   10.96 kB │ gzip:  2.73 kB
+dist/assets/index-DhZTULQL.js   268.50 kB │ gzip: 80.59 kB
+✓ built in 2.99s
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.229
+   Compiling target-lexicon v0.13.5
+   Compiling system-deps v9.0.1
+   Compiling cfg-expr v0.20.11
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling serde_spanned v1.1.3
+   Compiling semver v1.0.28
+   Compiling serde v1.0.229
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling rustc_version v0.4.1
+   Compiling string_cache_codegen v0.11.2
+   Compiling serde_json v1.0.157
+   Compiling uuid v1.29.3
+   Compiling camino v1.2.6
+   Compiling web_atoms v0.3.0
+   Compiling synstructure v0.14.0
+   Compiling darling_core v0.24.1
+   Compiling serde_derive_internals v0.29.1
+   Compiling cfb v0.14.0
+   Compiling crossbeam-epoch v0.9.21
+   Compiling schemars v0.8.22
+   Compiling glib-sys v0.22.11
+   Compiling gobject-sys v0.22.9
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling gio-sys v0.22.11
+   Compiling thiserror-impl v2.0.21
+   Compiling gdk-sys v0.19.0
+   Compiling phf_macros v0.14.0
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling futures-macro v0.3.34
+   Compiling zerovec v0.11.9
+   Compiling glib-macros v0.22.11
+   Compiling cairo-sys-rs v0.22.9
+   Compiling gdk-pixbuf-sys v0.22.9
+   Compiling futures-util v0.3.34
+   Compiling pango-sys v0.22.11
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling futures-executor v0.3.34
+   Compiling icu_locale_core v2.4.0
+   Compiling zerotrie v0.2.5
+   Compiling atk-sys v0.19.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling darling_macro v0.24.1
+   Compiling phf v0.14.0
+   Compiling glib v0.22.11
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling gtk-sys v0.19.0
+   Compiling darling v0.24.1
+   Compiling serde_with_macros v3.25.0
+   Compiling idna_adapter v1.2.2
+   Compiling thiserror v2.0.21
+   Compiling derive_more-impl v2.1.1
+   Compiling cssparser-macros v0.7.1
+   Compiling cssparser v0.38.0
+   Compiling derive_more v2.1.1
+   Compiling idna v1.1.0
+   Compiling jsonptr v0.8.2
+   Compiling gio v0.22.11
+   Compiling selectors v0.41.0
+   Compiling cairo-rs v0.22.11
+   Compiling schemars_derive v0.8.22
+   Compiling erased-serde v0.4.11
+   Compiling url v2.5.9
+   Compiling system-deps v7.0.8
+   Compiling field-offset v0.3.6
+   Compiling toml_edit v0.25.21+spec-1.1.0
+   Compiling cargo-platform v0.3.3
+   Compiling proc-macro-crate v3.5.0
+   Compiling tauri-utils v2.11.0
+   Compiling plist v1.10.5
+   Compiling soup3-sys v0.9.0
+   Compiling cargo_metadata v0.23.1
+   Compiling urlpattern v0.6.0
+   Compiling serde-untagged v0.1.9
+   Compiling json-patch v5.0.0
+   Compiling serde_with v3.25.0
+   Compiling infer v0.22.0
+   Compiling javascriptcore-rs-sys v2.1.0
+   Compiling gtk v0.19.0
+   Compiling crossbeam-deque v0.8.8
+   Compiling gtk3-macros v0.19.0
+   Compiling atk v0.19.0
+   Compiling equator-macro v0.4.2
+   Compiling gdk-pixbuf v0.22.11
+   Compiling pango v0.22.9
+   Compiling webkit2gtk-sys v3.1.0
+   Compiling equator v0.4.2
+   Compiling rayon-core v1.13.0
+   Compiling gdk v0.19.0
+   Compiling gdkx11-sys v0.19.0
+   Compiling aligned-vec v0.6.4
+   Compiling dpi v0.1.2
+   Compiling zerocopy v0.8.66
+   Compiling v_frame v0.3.9
+   Compiling rayon v1.12.0
+   Compiling soup3 v0.9.0
+   Compiling javascriptcore-rs v2.1.0
+   Compiling prettyplease v0.2.37
+   Compiling zerocopy-derive v0.8.66
+   Compiling rustversion v1.0.23
+   Compiling bindgen v0.72.1
+   Compiling target-features v0.1.6
+   Compiling dlopen2_derive v0.4.3
+   Compiling arg_enum_proc_macro v0.3.4
+   Compiling profiling-procmacros v1.0.18
+   Compiling embed-resource v3.0.12
+   Compiling av-scenechange v0.14.1
+   Compiling profiling v1.0.18
+   Compiling tauri-winres v0.3.7
+   Compiling half v2.7.1
+   Compiling wry v0.58.2
+   Compiling av1-grain v0.2.5
+   Compiling dlopen2 v0.8.2
+   Compiling llama-cpp-sys-2 v0.1.161
+   Compiling multiversion-macros v0.8.1
+   Compiling maybe-rayon v0.1.1
+   Compiling gdkx11 v0.19.0
+   Compiling gdkwayland-sys v0.19.0
+   Compiling cargo_toml v1.0.1
+   Compiling num-derive v0.4.2
+   Compiling rustls v0.23.48
+   Compiling getrandom v0.3.4
+   Compiling multiversion v0.8.1
+   Compiling encoding_rs v0.8.44
+   Compiling rav1e v0.8.1
+   Compiling keyboard-types v0.8.3
+   Compiling enumflags2_derive v0.7.12
+   Compiling serialize-to-javascript-impl v0.1.2
+   Compiling webkit2gtk v3.1.0
+   Compiling tao v0.38.0
+   Compiling tracing-attributes v0.1.31
+   Compiling tauri-runtime v2.13.0
+   Compiling ravif v0.13.0
+   Compiling exr v1.74.3
+   Compiling tiff v0.11.3
+   Compiling tauri-runtime-wry v2.13.0
+   Compiling tracing v0.1.44
+   Compiling serialize-to-javascript v0.1.2
+   Compiling muda v0.22.2
+   Compiling enumflags2 v0.7.12
+   Compiling serde_repr v0.1.21
+   Compiling ureq v2.12.1
+   Compiling image v0.25.10
+   Compiling llama-cpp-2 v0.1.161
+   Compiling markup5ever v0.40.0
+   Compiling html5ever v0.40.1
+   Compiling dom_query v0.30.0
+   Compiling tauri-codegen v2.8.0
+   Compiling tauri-build v2.8.0
+   Compiling tauri v2.13.0
+   Compiling picosurf v0.1.0 (/src/src-tauri)
+   Compiling tauri-macros v2.8.0
+warning: unused import: `VisibleStructure`
+ --> src/browser/structure.rs:4:50
+  |
+4 | use super::actions::{InspectResult, PageElement, VisibleStructure};
+  |                                                  ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `app`
+   --> src/ai/agent.rs:801:22
+    |
+801 | fn task_plan_context(app: &AppHandle) -> String {
+    |                      ^^^ help: if this is intentional, prefix it with an underscore: `_app`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `app`
+    --> src/ai/agent.rs:1068:25
+     |
+1068 | fn cart_task_incomplete(app: &AppHandle) -> Result<bool, String> {
+     |                         ^^^ help: if this is intentional, prefix it with an underscore: `_app`
+
+warning: unused variable: `goal`
+   --> src/research/mod.rs:715:26
+    |
+715 | fn parse_plan(raw: &str, goal: &str, limits: &ResearchLimits) -> Option<ResearchPlan> {
+    |                          ^^^^ help: if this is intentional, prefix it with an underscore: `_goal`
+
+warning: type `ResearchPlan` is more private than the item `discover_and_plan_flow`
+   --> src/research/mod.rs:406:1
+    |
+406 | / pub(super) async fn discover_and_plan_flow(
+407 | |     app: &AppHandle,
+408 | |     goal: &str,
+409 | |     limits: &ResearchLimits,
+...   |
+414 | |     objective: &str,
+415 | | ) -> Result<ResearchPlan, String> {
+    | |_________________________________^ function `discover_and_plan_flow` is reachable at visibility `pub(crate)`
+    |
+note: but type `ResearchPlan` is only usable at visibility `pub(self)`
+   --> src/research/mod.rs:29:1
+    |
+ 29 | struct ResearchPlan {
+    | ^^^^^^^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: type `ResearchPlan` is more private than the item `plan_queries_with_playbook`
+   --> src/research/mod.rs:641:1
+    |
+641 | / pub(super) async fn plan_queries_with_playbook(
+642 | |     app: &AppHandle,
+643 | |     goal: &str,
+644 | |     limits: &ResearchLimits,
+645 | |     playbook: &str,
+646 | | ) -> Result<ResearchPlan, String> {
+    | |_________________________________^ function `plan_queries_with_playbook` is reachable at visibility `pub(crate)`
+    |
+note: but type `ResearchPlan` is only usable at visibility `pub(self)`
+   --> src/research/mod.rs:29:1
+    |
+ 29 | struct ResearchPlan {
+    | ^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `new_named` is never used
+   --> src/agent_flows/schema.rs:382:12
+    |
+381 | impl AgentFlow {
+    | -------------- associated function in this implementation
+382 |     pub fn new_named(name: &str) -> Self {
+    |            ^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `should_block_url` is never used
+  --> src/blocklist/mod.rs:33:12
+   |
+23 | impl BlocklistState {
+   | ------------------- method in this implementation
+...
+33 |     pub fn should_block_url(&self, url: &str, ctx: BlockRequestContext<'_>) -> bool {
+   |            ^^^^^^^^^^^^^^^^
+
+warning: function `is_allowed_host` is never used
+   --> src/blocklist/mod.rs:102:4
+    |
+102 | fn is_allowed_host(host: &str) -> bool {
+    |    ^^^^^^^^^^^^^^^
+
+warning: struct `BlockRequestContext` is never constructed
+   --> src/blocklist/mod.rs:111:12
+    |
+111 | pub struct BlockRequestContext<'a> {
+    |            ^^^^^^^^^^^^^^^^^^^
+
+warning: function `is_same_site` is never used
+  --> src/blocklist/parse.rs:41:8
+   |
+41 | pub fn is_same_site(page_host: &str, request_host: &str) -> bool {
+   |        ^^^^^^^^^^^^
+
+warning: function `host_matches` is never used
+  --> src/blocklist/parse.rs:50:8
+   |
+50 | pub fn host_matches(host: &str, blocked: &HashSet<String>) -> bool {
+   |        ^^^^^^^^^^^^
+
+warning: constant `PHASE` is never used
+ --> src/ai/mod.rs:9:11
+  |
+9 | pub const PHASE: &str = "phase6-research";
+  |           ^^^^^
+
+warning: methods `is_loaded`, `model_info`, `request_stop`, and `stop_requested` are never used
+  --> src/ai/llama.rs:69:12
+   |
+68 | impl InferenceEngine {
+   | -------------------- methods in this implementation
+69 |     pub fn is_loaded(&self) -> bool {
+   |            ^^^^^^^^^
+...
+77 |     pub fn model_info(&self) -> Option<(String, u64, u32)> {
+   |            ^^^^^^^^^^
+...
+83 |     pub fn request_stop(&self) {
+   |            ^^^^^^^^^^^^
+...
+87 |     pub fn stop_requested(&self) -> bool {
+   |            ^^^^^^^^^^^^^^
+
+warning: function `ensure_webview2` is never used
+  --> src/platform/mod.rs:31:8
+   |
+31 | pub fn ensure_webview2() -> Result<(), String> {
+   |        ^^^^^^^^^^^^^^^
+
+warning: function `classify` is never used
+  --> src/research/intent.rs:25:8
+   |
+25 | pub fn classify(goal: &str) -> Intent {
+   |        ^^^^^^^^
+
+warning: function `app_data_dir` is never used
+ --> src/storage/mod.rs:6:8
+  |
+6 | pub fn app_data_dir() -> Option<PathBuf> {
+  |        ^^^^^^^^^^^^
+
+warning: `picosurf` (lib) generated 17 warnings (run `cargo fix --lib -p picosurf` to apply 4 suggestions)
+    Finished `release` profile [optimized] target(s) in 13m 40s
+       Built application at: /src/src-tauri/target/release/picosurf
+        Info Patching /src/src-tauri/target/release/picosurf with bundle type information: deb
+    Bundling PicoSurf_0.1.0_amd64.deb (/src/src-tauri/target/release/bundle/deb/PicoSurf_0.1.0_amd64.deb)
+ Downloading https://github.com/tauri-apps/tauri-gstreamer-plugin/releases/download/gst-plugin-tauri-v0.0.2/libgsttauriasset-x86_64.so
+        Info validating hash
+    Finished 1 bundle at:
+        /src/src-tauri/target/release/bundle/deb/PicoSurf_0.1.0_amd64.deb (4.63 MiB)
+
