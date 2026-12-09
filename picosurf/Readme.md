@@ -30,16 +30,21 @@ PicoSurf can search, navigate, extract, compare and summarize using local AI and
 Part of the **PicoAI** philosophy: *Small software. Local intelligence. Private by default.*
 
 ## Build
+
+Windows:
+
+```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
+```
 
+Linux `.deb` (Debian 12+):
 
-## For android
+```bash
+./scripts/linux/build.sh
+```
 
-cd picosurf\apps\picosurf-android
+Stage source zip + platform binaries into `release/dist/`:
 
-npm run android:build-apk-llama
-
-npm run android:sign-apk -- "src-tauri\gen\android\app\build\outputs\apk\arm64\release\app-arm64-release-unsigned.apk"
-
-& "$env:ANDROID_HOME\platform-tools\adb.exe" install -r "C:\projects\picosurf\apps\picosurf-android\src-tauri\gen\android\app\build\outputs\apk\arm64\release\app-arm64-release-signed.apk"
-
+```powershell
+python scripts\pack_source.py all
+```
