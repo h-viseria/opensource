@@ -9,10 +9,16 @@ Keep picosurf-source-0.1.0.zip in the same folder as this script, or pass --zip 
 Example:
   python picosurf-source-installer.py C:/build/picosurf
 
-Then build desktop:
+Then build desktop (Windows):
   cd C:/build/picosurf/desktop
   npm ci
   powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
+
+Linux .deb (Debian 12+ / Ubuntu 22.04+, same desktop/ tree):
+  cd C:/build/picosurf/desktop   # or the extracted path on Linux
+  npm ci
+  chmod +x scripts/linux/build.sh packaging/linux/*.sh
+  ./scripts/linux/build.sh
 
 Android (separate tree under android/):
   cd C:/build/picosurf/android
@@ -66,8 +72,16 @@ def verify_extracted_tree(dest: Path) -> None:
     bundle = (dest / "desktop" / "scripts" / "build.ps1").is_file() and (
         dest / "android" / "package.json"
     ).is_file()
+    linux_ok = (dest / "desktop" / "scripts" / "linux" / "build.sh").is_file() or (
+        dest / "scripts" / "linux" / "build.sh"
+    ).is_file()
     legacy = (dest / "scripts" / "build.ps1").is_file()
     if bundle or legacy:
+        if bundle and not linux_ok:
+            print(
+                "Warning: desktop/scripts/linux/build.sh missing — "
+                "rebuild the source zip from a tree that includes Linux packaging."
+            )
         return
     raise SystemExit(
         f"Extract finished but expected desktop/scripts/build.ps1 and android/package.json "
@@ -114,6 +128,7 @@ def main() -> None:
     print(f"  cd {dest / 'desktop'}")
     print(r"  npm ci")
     print(r"  powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1")
+    print(r"  # Linux: ./scripts/linux/build.sh")
     print()
     print(f"  cd {dest / 'android'}")
     print(r"  npm ci")
