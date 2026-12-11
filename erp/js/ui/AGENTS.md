@@ -6,7 +6,7 @@ Hash SPA UI. No IndexedDB here — call services.
 
 | File | Purpose |
 |------|---------|
-| `layout.js` | Sidebar `NAV`, shell, book gate; keep hubs collapsible |
+| `layout.js` | Sidebar `NAV`, shell, marketing home (`mountMarketing`), book gate; keep hubs collapsible |
 | `modal.js` | `confirmModal`, `formModal` (scrollable; supports `onReady`) |
 | `toast.js` | Toasts |
 | `reportHelpers.js` | Shared report filters / FY / amount cells |
