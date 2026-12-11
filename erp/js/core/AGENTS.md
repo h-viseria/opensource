@@ -3,7 +3,7 @@
 | File | Purpose |
 |------|---------|
 | `constants.js` | `APP_NAME`, `APP_VERSION`, `DB_NAME`, `DB_VERSION`, `STORES`, events, voucher/inventory enums |
-| `router.js` | Hash router; sets `document.title` to `{route} — ${APP_NAME}` |
+| `router.js` | Hash router; empty hash → `#/`; sets `document.title` to `{route} — ${APP_NAME}` |
 | `eventBus.js` | Pub/sub (`BOOK_CHANGED`, `COA_CHANGED`, `INVENTORY_CHANGED`, …) |
 | `accountTypes.js` | Natures (Asset/Liability/Equity/Income/Expense), normal balance |
 | `uuid.js` | ID generation |
