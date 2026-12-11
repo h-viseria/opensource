@@ -3,7 +3,7 @@
  * Spec section 20: Offline mode, auto-update detection.
  */
 
-const CACHE_VERSION = 'pe-v0.23.0';
+const CACHE_VERSION = 'pe-v0.24.0';
 const SHELL_CACHE = CACHE_VERSION + '-shell';
 const RUNTIME_CACHE = CACHE_VERSION + '-runtime';
 
@@ -15,6 +15,7 @@ const SHELL_URLS = [
   './css/base.css',
   './css/layout.css',
   './css/components.css',
+  './css/landing.css',
   './js/app.js',
   './icons/favicon.png',
   './icons/icon-192.png',
