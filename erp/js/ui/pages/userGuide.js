@@ -22,6 +22,7 @@ const CHAPTERS = [
           <p>${escapeHtml(APP_NAME)} is an <strong>offline-first</strong> double-entry accounting ERP that runs entirely in your browser.
           Books, vouchers, inventory, tax, and reports are stored in IndexedDB on this device — no server is required for day-to-day use.</p>
           <ul>
+            <li>The site opens on a <strong>home page</strong> (<a href="#/">#/</a>) with a product overview. <strong>Create a book</strong> (new) or <strong>Open app</strong> (existing books on this browser).</li>
             <li>Use the <strong>left sidebar</strong> to move between hubs (Masters, Transactions, Invoices, Inventory, Tax, Finance, People, Payroll, Reports).</li>
             <li>Hubs with a chevron expand to show child screens.</li>
             <li>The top bar shows the <strong>active book</strong> and financial year. Switch books anytime from the book control or <a href="#/books">Manage books</a>.</li>
