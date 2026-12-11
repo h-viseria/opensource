@@ -79,7 +79,7 @@ export function getLocation() {
 export function start() {
   window.addEventListener('hashchange', handleChange);
   if (!location.hash || location.hash === '#') {
-    navigate('/portfolio', { replace: true });
+    navigate('/', { replace: true });
   } else {
     handleChange();
   }
