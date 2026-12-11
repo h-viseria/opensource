@@ -69,15 +69,28 @@ import { renderPayrollRunDetail } from './ui/pages/payrollRunDetail.js';
 import { renderPayslip } from './ui/pages/payslip.js';
 import { renderPayrollReports } from './ui/pages/payrollReports.js';
 import { renderPayrollAccountMapping } from './ui/pages/payrollAccountMapping.js';
+import { renderLanding } from './ui/pages/landing.js';
 
 /**
  * @param {HTMLElement} outlet
- * @param {{ onBookActivated?: () => void, onReset?: () => void, requireBook?: () => boolean }} hooks
+ * @param {{
+ *   onBookActivated?: () => void,
+ *   onReset?: () => void,
+ *   requireBook?: () => boolean,
+ *   ensureLayout?: (ctx: import('./core/router.js').RouteContext) => Promise<void>|void
+ * }} hooks
  */
 export function registerRoutes(outlet, hooks = {}) {
   const wrap = (fn) => async (ctx) => {
-    await fn(ctx, outlet, hooks);
+    const el = document.getElementById('outlet') || outlet;
+    await fn(ctx, el, hooks);
   };
+
+  router.register('/', {
+    title: 'Home',
+    requiresBook: false,
+    render: wrap(renderLanding),
+  });
 
   router.register('/portfolio', {
     title: 'Portfolio',
@@ -497,12 +510,15 @@ export function registerRoutes(outlet, hooks = {}) {
         '<h1 class="page-header__title">Page not found</h1>',
         '<p class="page-header__desc">That route does not exist.</p>',
         '</div></div>',
-        '<p><a href="#/portfolio">Back to portfolio</a></p>',
+        '<p><a href="#/">Back to home</a></p>',
       ].join('');
     },
   });
 
   router.setBeforeNavigate(async (ctx) => {
+    if (hooks.ensureLayout) {
+      await hooks.ensureLayout(ctx);
+    }
     if (ctx.route.requiresBook && hooks.requireBook && !hooks.requireBook()) {
       showToastIfAvailable('Select a book first — use the Active book menu or Portfolio');
       router.navigate('/portfolio', { replace: true });
