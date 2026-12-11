@@ -6,6 +6,7 @@
 | `base.css` | Resets, boot screen, typography |
 | `layout.css` | Shell, sidebar, book gate |
 | `components.css` | Buttons, forms, panels, modals, reports, user guide, invoices |
+| `landing.css` | Marketing home (`#/`) — hero, product mocks, stats |
 
 ## Rules
 
