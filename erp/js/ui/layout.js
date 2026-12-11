@@ -169,6 +169,7 @@ const NAV = [
 export function mountShell(session) {
   currentBook = session.book;
   currentFy = session.financialYear;
+  document.body.classList.remove('is-marketing');
 
   const app = document.getElementById('app');
   if (!app) throw new Error('#app not found');
@@ -216,9 +217,11 @@ function renderSidebar(hasBook) {
   return `
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
       <div class="sidebar__brand">
-        <img class="sidebar__logo" src="icons/icon-192.png" width="36" height="36" alt="" />
+        <a class="sidebar__brand-link" href="#/" title="Home">
+          <img class="sidebar__logo" src="icons/icon-192.png" width="36" height="36" alt="" />
+        </a>
         <div>
-          <div class="sidebar__title">PicoERP</div>
+          <div class="sidebar__title"><a href="#/" class="sidebar__title-link">PicoERP</a></div>
           <div class="sidebar__subtitle">
             <a class="sidebar__contact" href="mailto:support@picoai.org" title="support@picoai.org">Contact us</a>
           </div>
@@ -537,6 +540,23 @@ function updateActiveNav(path) {
       setNavGroupOpen(item.path, true);
     }
   }
+}
+
+/**
+ * Full-page marketing chrome (no app sidebar). Used for `#/`.
+ * @returns {{ outlet: HTMLElement }}
+ */
+export function mountMarketing() {
+  const app = document.getElementById('app');
+  if (!app) throw new Error('#app not found');
+  app.innerHTML = `
+    <div class="landing-root" id="landing-root">
+      <div id="outlet"></div>
+    </div>
+  `;
+  document.body.classList.add('is-marketing');
+  const outlet = /** @type {HTMLElement} */ (document.getElementById('outlet'));
+  return { outlet };
 }
 
 /**
