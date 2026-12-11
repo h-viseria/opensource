@@ -8,9 +8,8 @@ import * as router from './core/router.js';
 import { getDatabase } from './db/database.js';
 import * as bookService from './services/bookService.js';
 import { initToasts, showToast } from './ui/toast.js';
-import { mountShell, mountBookGate } from './ui/layout.js';
+import { mountShell, mountMarketing } from './ui/layout.js';
 import { registerRoutes } from './routes.js';
-import { renderBooks } from './ui/pages/books.js';
 import { registerServiceWorker } from './pwa/register.js';
 import { mountPicoScanFab } from './ui/picoscanFab.js';
 
@@ -22,6 +21,22 @@ let mountedBookId = null;
 
 /** @type {boolean} */
 let booting = false;
+
+/** @type {'marketing'|'shell'|null} */
+let layoutKind = null;
+
+function isMarketingPath(path) {
+  return !path || path === '/';
+}
+
+const PUBLIC_PATHS = new Set([
+  '/',
+  '/books',
+  '/settings',
+  '/settings/drive-activity',
+  '/portfolio',
+  '/guide',
+]);
 
 async function main() {
   console.info(`${APP_NAME} v${APP_VERSION}`);
@@ -74,42 +89,23 @@ async function boot() {
 
   try {
     router.stop();
+    layoutKind = null;
 
     const session = await bookService.getSessionContext();
     const allBooks = await bookService.listBooks();
     hasActiveBook = Boolean(session.book);
     mountedBookId = session.book?.id ?? null;
 
+    const path = router.getLocation().path || '/';
     /** @type {HTMLElement} */
     let outlet;
-
-    // No books at all → onboarding gate
-    if (allBooks.length === 0) {
-      ({ outlet } = mountBookGate());
-      router.setOutlet(outlet);
-      await renderBooks(
-        {
-          path: '/books',
-          params: {},
-          query: {},
-          route: { path: '/books', title: 'Books', render: () => {} },
-        },
-        outlet,
-        {
-          gateMode: true,
-          onBookActivated: () => {
-            setTimeout(() => boot().catch(console.error), 50);
-          },
-        }
-      );
-      if (location.hash !== '#/books') {
-        location.replace('#/books');
-      }
-      return;
+    if (isMarketingPath(path)) {
+      ({ outlet } = mountMarketing());
+      layoutKind = 'marketing';
+    } else {
+      ({ outlet } = mountShell(session));
+      layoutKind = 'shell';
     }
-
-    // Books exist → full shell (portfolio works even without an active book)
-    ({ outlet } = mountShell(session));
     router.setOutlet(outlet);
 
     // Ensure inventory / tax ledgers exist for older books
@@ -126,20 +122,27 @@ async function boot() {
       onReset: () => {
         location.reload();
       },
+      ensureLayout: async (ctx) => {
+        const wantMarketing = isMarketingPath(ctx.path);
+        if (wantMarketing && layoutKind !== 'marketing') {
+          const mounted = mountMarketing();
+          router.setOutlet(mounted.outlet);
+          layoutKind = 'marketing';
+        } else if (!wantMarketing && layoutKind !== 'shell') {
+          const nextSession = await bookService.getSessionContext();
+          const mounted = mountShell(nextSession);
+          router.setOutlet(mounted.outlet);
+          layoutKind = 'shell';
+        }
+        hasActiveBook = Boolean((await bookService.getSessionContext()).book);
+      },
     });
     router.start();
 
-    // If no active book, send user to portfolio (unless on books/settings)
     if (!hasActiveBook) {
-      const path = router.getLocation().path;
-      if (
-        path !== '/books' &&
-        path !== '/settings' &&
-        path !== '/settings/drive-activity' &&
-        path !== '/portfolio' &&
-        path !== '/guide'
-      ) {
-        router.navigate('/portfolio', { replace: true });
+      const here = router.getLocation().path;
+      if (!PUBLIC_PATHS.has(here)) {
+        router.navigate(allBooks.length ? '/portfolio' : '/', { replace: true });
       }
     }
 
