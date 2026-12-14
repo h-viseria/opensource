@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="PicoSoul Alpha Release Notes — an AI-native, compact and secure computing experience by PicoAI.">
+  <title>PicoSoul — Alpha Release Notes</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080808;
+      --panel: #111;
+      --panel-2: #151515;
+      --line: #292929;
+      --muted: #a1a1a1;
+      --soft: #d7d7d7;
+      --white: #f7f7f7;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .topbar { border-bottom: 1px solid var(--line); }
+    .topbar-inner {
+      min-height: 72px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 750; letter-spacing: -.04em; }
+    .mark {
+      width: 30px; height: 30px; border: 1px solid #777; border-radius: 9px;
+      display: grid; place-items: center; font-size: 15px; font-weight: 800;
+    }
+    .brand small { color: var(--muted); font-size: 11px; font-weight: 550; letter-spacing: .13em; text-transform: uppercase; margin-left: 3px; }
+    .toplink { color: var(--soft); font-size: 13px; border-bottom: 1px solid #666; padding-bottom: 3px; }
+    .hero { padding: 88px 0 66px; border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: #c9c9c9;
+      font-size: 11px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase;
+    }
+    .dot { width: 7px; height: 7px; background: #f4f4f4; border-radius: 50%; display: inline-block; }
+    h1 {
+      margin: 22px 0 16px; max-width: 850px; font-size: clamp(48px, 8vw, 88px);
+      line-height: .98; letter-spacing: -.075em; font-weight: 760;
+    }
+    h1 span { color: #777; }
+    .intro { max-width: 650px; color: #b8b8b8; font-size: 18px; line-height: 1.7; margin: 0; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 34px; color: #8e8e8e; font-size: 12px; }
+    .hero-meta strong { color: #e7e7e7; font-weight: 600; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 46px;
+      padding: 0 19px; border: 1px solid #eee; border-radius: 4px;
+      background: #f4f4f4; color: #080808; font-size: 13px; font-weight: 750;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #fff; }
+    .button.secondary { background: transparent; color: #eee; border-color: #444; }
+    main { padding: 72px 0 86px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .kicker { color: #888; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin: 8px 0 0; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.055em; line-height: 1.1; }
+    .section-note { color: var(--muted); font-size: 13px; max-width: 300px; text-align: right; }
+    .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .feature {
+      min-height: 220px; padding: 25px 25px 23px; border: 1px solid var(--line);
+      background: linear-gradient(145deg, #141414, #0d0d0d); border-radius: 7px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .feature-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .num { color: #777; font: 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .glyph { width: 34px; height: 34px; border: 1px solid #393939; border-radius: 50%; display: grid; place-items: center; color: #eee; font-size: 15px; }
+    h3 { font-size: 21px; letter-spacing: -.035em; margin: 22px 0 8px; }
+    .feature p { margin: 0; color: #aaa; font-size: 14px; max-width: 470px; }
+    .apps { margin-top: 76px; }
+    .app-list { border-top: 1px solid var(--line); }
+    .app-row {
+      display: grid; grid-template-columns: 58px minmax(160px, .8fr) 1.6fr;
+      gap: 20px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line);
+    }
+    .app-index { color: #777; font: 12px ui-monospace, monospace; }
+    .app-name { font-size: 17px; font-weight: 650; letter-spacing: -.025em; }
+    .app-detail { color: #aaa; font-size: 13px; }
+    .tag {
+      display: inline-block; margin: 4px 5px 4px 0; padding: 4px 8px;
+      border: 1px solid #383838; border-radius: 3px; color: #ddd; font-size: 11px;
+    }
+    .callout {
+      margin-top: 72px; padding: 30px; border: 1px solid #3a3a3a; border-radius: 7px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 30px; background: #101010;
+    }
+    .callout h3 { margin: 0 0 10px; font-size: 22px; }
+    .callout p { margin: 0; color: #aaa; font-size: 13px; }
+    .alpha-label { color: #e5e5e5; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; font-weight: 700; }
+    .footer { border-top: 1px solid var(--line); padding: 25px 0 34px; color: #777; font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .footer strong { color: #ddd; font-weight: 650; }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 32px, var(--max)); }
+      .hero { padding: 66px 0 52px; }
+      .intro { font-size: 16px; }
+      main { padding: 54px 0 64px; }
+      .section-head { display: block; }
+      .section-note { text-align: left; margin-top: 12px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature { min-height: 190px; }
+      .app-row { grid-template-columns: 32px 1fr; gap: 8px 14px; }
+      .app-detail { grid-column: 2; }
+      .callout { grid-template-columns: 1fr; padding: 23px; gap: 24px; }
+      .toplink { font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="https://picoai.org/picosoul/" aria-label="PicoSoul home">
+        <span class="mark">P</span>
+        <span>PicoSoul <small>by PicoAI</small></span>
+      </a>
+      <a class="toplink" href="https://picoai.org/picosoul/">Explore PicoSoul ↗</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><span class="dot"></span> Release notes · Alpha</div>
+      <h1>A new way to<br><span>work with your PC.</span></h1>
+      <p class="intro">
+        Meet PicoSoul Alpha — a compact, AI-native computing experience that brings
+        your everyday applications and an intelligent assistant together in one place.
+        Boot from a USB drive, explore the experience, and let your computer respond to you.
+      </p>
+      <div class="hero-meta">
+        <span>PRODUCT <strong>PicoSoul</strong></span>
+        <span>CHANNEL <strong>Alpha release</strong></span>
+        <span>BUILT BY <strong>PicoAI</strong></span>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://picoai.org/picosoul/">Discover PicoSoul <span aria-hidden="true">&nbsp;↗</span></a>
+        <a class="button secondary" href="#whats-included">Explore what’s included</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section aria-labelledby="highlights">
+      <div class="section-head">
+        <div>
+          <div class="kicker">01 / What’s new</div>
+          <h2 id="highlights">The Alpha highlights.</h2>
+        </div>
+        <p class="section-note">A first, hands-on step towards a simpler, more AI-native personal computer.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="feature-top"><span class="num">01 — PORTABLE EXPERIENCE</span><span class="glyph">↗</span></div>
+          <div>
+            <h3>Boot. Plug in. Explore.</h3>
+            <p>Run PicoSoul as a Live USB environment. Start the experience from a USB drive without a conventional installation to your computer’s internal storage.</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="feature-top"><span class="num">02 — AI-NATIVE</span><span class="glyph">✳</span></div>
+          <div>
+            <h3>Your assistant, built into the experience.</h3>
+            <p>An AI assistant provides a natural-language way to interact with your computer and help execute everyday tasks — beyond simply opening another app.</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="feature-top"><span class="num">03 — MULTI-MODAL ACCESS</span><span class="glyph">⌁</span></div>
+          <div>
+            <h3>Talk to it. Message it.</h3>
+            <p>Voice-enabled interaction and Telegram connectivity give you additional ways to communicate with your PicoSoul assistant.</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="feature-top"><span class="num">04 — EVERYDAY PRODUCTIVITY</span><span class="glyph">▦</span></div>
+          <div>
+            <h3>Ready for the essentials.</h3>
+            <p>A practical set of browser, office and media applications gives you a familiar starting point for browsing, documents and entertainment.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="apps" id="whats-included" aria-labelledby="included">
+      <div class="section-head">
+        <div>
+          <div class="kicker">02 / Included applications</div>
+          <h2 id="included">Your everyday toolkit.</h2>
+        </div>
+        <p class="section-note">Application availability may vary by the selected Alpha build or configuration.</p>
+      </div>
+      <div class="app-list">
+        <div class="app-row">
+          <div class="app-index">A01</div>
+          <div class="app-name">Web browser</div>
+          <div class="app-detail">Choose the browsing experience that suits your setup: <span class="tag">PicoSurf</span><span class="tag">Brave</span></div>
+        </div>
+        <div class="app-row">
+          <div class="app-index">A02</div>
+          <div class="app-name">Office suite</div>
+          <div class="app-detail">A choice of productivity tools for documents, spreadsheets and presentations: <span class="tag">LibreOffice</span><span class="tag">ArtCraft Suite</span><span class="tag">PicoOffice</span></div>
+        </div>
+        <div class="app-row">
+          <div class="app-index">A03</div>
+          <div class="app-name">Media player</div>
+          <div class="app-detail"><span class="tag">VLC Media Player</span> — a familiar way to play your media.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-index">A04</div>
+          <div class="app-name">AI assistant</div>
+          <div class="app-detail">A conversational interface for requesting help and initiating tasks across the computing experience.</div>
+        </div>
+        <div class="app-row">
+          <div class="app-index">A05</div>
+          <div class="app-name">Voice & Telegram</div>
+          <div class="app-detail">Interact with the assistant using voice or through a connected Telegram experience.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="callout" aria-label="Alpha release note">
+      <div>
+        <div class="alpha-label">A note on this release</div>
+        <h3>Early access. Real-world exploration.</h3>
+        <p>PicoSoul Alpha is an experimental release intended to demonstrate the core experience and gather feedback. Features, application choices, hardware support and workflows may change as development progresses.</p>
+      </div>
+      <div>
+        <div class="alpha-label">The direction</div>
+        <h3>Less complexity. More intent.</h3>
+        <p>PicoSoul explores a different relationship with your computer: a compact foundation, useful applications and AI as a natural interface for getting things done — while keeping the experience simple and user-focused.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span><strong>PicoSoul</strong> · An experiment by PicoAI</span>
+      <span>AI-Native · Compact · Secure</span>
+    </div>
+  </footer>
+</body>
+</html>
